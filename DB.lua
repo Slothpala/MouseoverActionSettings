@@ -109,6 +109,7 @@ local defaults = {
             PLAYER_CASTING_UPDATE = 0,
             PLAYER_CASTING_EMPOWERED_UPDATE = 0,
             PLAYER_CASTING_HURTFUL_UPDATE = 0,
+            WEAPON_DRAWN_UPDATE = 0,
         },
         HotKeyFontSettings = {
             font = "Arial Narrow",

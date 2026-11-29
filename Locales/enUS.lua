@@ -116,6 +116,7 @@ L["player_moving_update_delay_timer_name"] = "...moving by:"
 L["player_casting_update_delay_timer_name"] = "..casting by:"
 L["player_casting_hurtful_update_delay_timer_name"] = "..casting hurtful spells by:"
 L["player_casting_empowered_update_delay_timer_name"] = "..casting empowered spells by:"
+L["weapon_drawn_update_delay_timer_name"] = "...sheathing your weapon by:"
 L["event_delay_timer_desc"] = "The time after which the frame starts to fade out after the condition is no longer true."
 
 
@@ -168,6 +169,8 @@ L["ready_check_update_name"] = "Ready Check"
 L["ready_check_update_desc"] = ""
 L["player_not_max_level_update_name"] = "Not Max Level"
 L["player_not_max_level_update_desc"] = ""
+L["weapon_drawn_update_name"] = "Weapon drawn"
+L["weapon_drawn_update_desc"] = "Show while your weapon is unsheathed."
 
 --Tweaks:
 L["custom_animation_toggle_name"] = "Customize Animation"

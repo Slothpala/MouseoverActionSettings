@@ -112,6 +112,18 @@ local options = {
             step = 1,
             width = sliderWidth,
         },
+        WEAPON_DRAWN_UPDATE = {
+            order = 10,
+            name = L["weapon_drawn_update_delay_timer_name"],
+            desc = L["event_delay_timer_desc"],
+            type = "range",
+            get = "GetEventDelayTimerStaus",
+            set = "SetEventDelayTimerStaus",
+            min = 0,
+            softMax = 10,
+            step = 1,
+            width = sliderWidth,
+        },
     },
 }
 

@@ -141,6 +141,14 @@ options = {
             get = "GetTrigger",
             set = "SetTrigger",
         },
+        WEAPON_DRAWN_UPDATE = {
+            order = 1.104,
+            name = L["weapon_drawn_update_name"],
+            desc = L["weapon_drawn_update_desc"],
+            type = "toggle",
+            get = "GetTrigger",
+            set = "SetTrigger",
+        },
         --[[Zone]]--
         zone_header = {
             order = 2,

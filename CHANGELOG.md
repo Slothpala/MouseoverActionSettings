@@ -1,4 +1,8 @@
 # **Changelog**
+### Version [1.14.0] - 2026-11-29
+#### Added
+* New Status: Weapon drawn.
+
 ### Version [1.13.6] - 2026-11-01
 * Updated the supported interface version to 120105.
 
