@@ -3,6 +3,12 @@
 #### Added
 * New Status: Weapon drawn.
 * New HUD Module: Damage Meter (Blizzard's built-in damage meter).
+#### Fixed
+* Chat Frame: The chat stays visible again while typing.
+* Chat Frame: Mouseover now works over the whole chat window, its tabs and buttons.
+* Chat Frame: Temporary whisper windows are now faded as well.
+* Chat Frame: The addon's alpha settings now take priority over Blizzard's own chat fading (tabs, background, buttons and scroll bar no longer fade out while the chat is shown).
+* Chat Frame: Fixed a possible Lua error when the deprecated chat API is not loaded.
 
 ### Version [1.13.6] - 2026-11-01
 * Updated the supported interface version to 120105.
