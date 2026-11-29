@@ -87,6 +87,9 @@ local defaults = {
         ObjectiveTracker = {
             DUNGEON_UPDATE = true,
         },
+        DamageMeter = {
+            COMBAT_UPDATE = true,
+        },
         --/HUD
         --Hide
         HideBagsBar = {
@@ -150,7 +153,7 @@ local defaults = {
 }
 
 function addon:LoadDataBase()
-    self.db = LibStub("AceDB-3.0"):New("MouseoverActionSettingsDB", defaults, true) 
+    self.db = LibStub("AceDB-3.0"):New("MouseoverActionSettingsDB", defaults, true)
     --db callbacks
     self.db.RegisterCallback(self, "OnProfileChanged", "ReloadConfig")
     self.db.RegisterCallback(self, "OnProfileCopied", "ReloadConfig")

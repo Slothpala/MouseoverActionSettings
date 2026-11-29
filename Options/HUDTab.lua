@@ -129,6 +129,14 @@ local options = {
                     get = "GetModuleStatus",
                     set = "SetModuleStatus",
                 },
+                DamageMeter = {
+                    order = 10,
+                    name = L["DamageMeter"],
+                    desc = "",
+                    type = "toggle",
+                    get = "GetModuleStatus",
+                    set = "SetModuleStatus",
+                },
             },
         },
         BagsBar = {
@@ -257,6 +265,16 @@ local options = {
             end,
             order = 9,
             name = L["ChatFrame"],
+            type = "group",
+            inline = true,
+            args = mouseover_unit_options,
+        },
+        DamageMeter = {
+            hidden = function()
+                return not addon:IsModuleEnabled("DamageMeter") or unitExcludedBySearch(L["DamageMeter"])
+            end,
+            order = 10,
+            name = L["DamageMeter"],
             type = "group",
             inline = true,
             args = mouseover_unit_options,

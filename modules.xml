@@ -24,6 +24,7 @@
     <Script file="Modules/HUD/ObjectiveTracker.lua"/>
     <Script file="Modules/HUD/TrackingBarContainer.lua"/>
     <Script file="Modules/HUD/ChatFrame.lua"/>
+    <Script file="Modules/HUD/DamageMeter.lua"/>
 <!--ConfigModules-->
     <Script file="Modules/GlobalSettings.lua"/>
     <Script file="Modules/ActionBarConfig.lua"/>

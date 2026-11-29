@@ -37,6 +37,7 @@ L["BuffFrame"] = "Buff Frame"
 L["DebuffFrame"] = "Debuff Frame"
 L["TrackingBarContainer"] = "Tracking Bars"
 L["ChatFrame"] = "Chat Frame"
+L["DamageMeter"] = "Damage Meter"
 L["EncounterBar"] = "Encounter Bar"
 
 
