@@ -2,6 +2,7 @@ local _, addonTable = ...
 local addon = addonTable.addon
 local CR = addonTable.callbackRegistry
 local Timer = addonTable.timerRegistry
+local Poller = addonTable.mousePoller
 
 local MouseoverUnit = {
     visibilityEvent = "META_UPDATE", --each object should have its own event
@@ -39,21 +40,57 @@ function MouseoverUnit:Hide()
     self.isShown = false
 end
 
+function MouseoverUnit:OnMouseEnter()
+    self.preventHiding.entered = true
+    Timer:Stop(self.timer)
+    CR:Fire(self.visibilityEvent, true)
+    self:Show()
+end
+
+function MouseoverUnit:OnMouseLeave()
+    Timer:Stop(self.timer)
+    self.timer = Timer:Start(self.delay, function()
+        self.preventHiding.entered = nil
+        CR:Fire(self.visibilityEvent, false)
+        self:Hide()
+    end)
+end
+
+--[[
+    Polling (Utils/MousePoller.lua) is used instead of / in addition to the script region hooks
+    when the unit implements unit:IsHovered().
+    unit.pollingFrame (optional): only poll while this frame is shown.
+    Units that poll should not list the same frames in scriptRegions, the OnLeave of a script region
+    would start the hide timer while the poller still reports the unit as hovered.
+]]
+function MouseoverUnit:StartPolling()
+    local frame = self.pollingFrame
+    if not frame then
+        Poller:Register(self)
+        return
+    end
+    self:HookScript(frame, "OnShow", function()
+        Poller:Register(self)
+    end)
+    self:HookScript(frame, "OnHide", function()
+        Poller:Unregister(self)
+    end)
+    if frame:IsShown() then
+        Poller:Register(self)
+    end
+end
+
 function MouseoverUnit:CreateHooks()
     for _, scriptRegion in pairs(self.scriptRegions) do
         self:HookScript(scriptRegion, "OnEnter", function()
-            self.preventHiding.entered = true
-            Timer:Stop(self.timer)
-            CR:Fire(self.visibilityEvent, true)
-            self:Show()
+            self:OnMouseEnter()
         end)
         self:HookScript(scriptRegion, "OnLeave", function()
-            self.timer = Timer:Start(self.delay, function()
-                self.preventHiding.entered = nil
-                CR:Fire(self.visibilityEvent, false)
-                self:Hide()
-            end)
+            self:OnMouseLeave()
         end)
+    end
+    if self.IsHovered then
+        self:StartPolling()
     end
 end
 
@@ -64,6 +101,7 @@ function MouseoverUnit:RestoreMetaValues()
 end
 
 function MouseoverUnit:Disable()
+    Poller:Unregister(self, true)
     self:DisableHooks()
     for id, event in pairs(self.callbacks) do
         CR:UnregisterCallback(event, id)

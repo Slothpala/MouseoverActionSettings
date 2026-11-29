@@ -18,6 +18,7 @@ DB.lua
 Utils/AddonColors.lua
 Utils/HookRegistry.lua
 Utils/TimerRegistry.lua
+Utils/MousePoller.lua
 Utils/CallbackRegistry.lua
 Utils/LinkMouseoverUnits.lua
 Utils/Animation.lua
