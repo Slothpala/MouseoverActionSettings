@@ -1,4 +1,8 @@
 # **Changelog**
+### Version [1.14.1] - 2026-11-30
+#### Changed
+* FrameColor skin: Ported to the reworked FrameColor API (API version 1, FrameColor 4.11.0 or newer). With an older FrameColor version the skin is not registered.
+
 ### Version [1.14.0] - 2026-11-29
 #### Added
 * New Status: Weapon drawn.

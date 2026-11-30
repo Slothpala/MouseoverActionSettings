@@ -97,8 +97,8 @@ local function applySkin(frame)
     local r,g,b = PANEL_BACKGROUND_COLOR:GetRGB()
     frame.Bg:SetColorTexture(r,g,b,0.9)
 
-    if C_AddOns.IsAddOnLoaded("FrameColor") then
-        FrameColor.API:ReloadSkin("_MouseoverActionSettings")
+    if addonTable.isFrameColorSkinRegistered then
+        FrameColor.API.ReloadSkin("_MouseoverActionSettings")
     end
 end
 

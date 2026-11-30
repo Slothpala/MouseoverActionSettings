@@ -1,4 +1,12 @@
+local _, addonTable = ...
+
 if not C_AddOns.IsAddOnLoaded("FrameColor") then
+  return
+end
+
+-- Only register the skin for the FrameColor API version it is written for (see API.md of FrameColor).
+local API = FrameColor.API
+if type(API) ~= "table" or API.VERSION ~= 1 then
   return
 end
 
@@ -11,27 +19,34 @@ local options = {
     ["main"] = {
       name = "",
       order = 1,
-      rgbaValues = {0.28, 0.28, 0.28, 1},
+      rgbaValues = API.GetDefaultColor("main"),
     },
     ["background"] = {
       name = "",
       order = 2,
-      rgbaValues = {0.55, 0.55, 0.55, 1},
+      rgbaValues = API.GetDefaultColor("background"),
     },
     ["controls"] = {
       order = 4,
       name = "",
-      rgbaValues = {0.5, 0.5, 0.5, 1},
+      rgbaValues = API.GetDefaultColor("controls"),
     },
     ["tabs"] = {
       order = 5,
       name = "",
-      rgbaValues = {0.18, 0.18, 0.18, 1},
+      rgbaValues = API.GetDefaultColor("tabs"),
     },
   }
 }
 
-local skin = {}
+-- Register the skin.
+local skin, success = API.RegisterSkin(options)
+if not success then
+  return
+end
+
+-- Used by the options frame to reload the skin once the frame was created.
+addonTable.isFrameColorSkinRegistered = true
 
 function skin:OnEnable()
   self:Apply(self:GetColor("main"), self:GetColor("background"), self:GetColor("controls"), self:GetColor("tabs"), 1)
@@ -50,12 +65,12 @@ function skin:Apply(mainColor, backgroundColor, controlsColor, tabsColor, desatu
   -- Main frame.
   self:SkinNineSliced(MouseoverActionSettingsOptions, mainColor, desaturation)
 
-  -- Background.  
+  -- Background.
   for _, texture in pairs({
     MouseoverActionSettingsOptions.Bg,
   }) do
     texture:SetDesaturation(desaturation)
-    texture:SetVertexColor(backgroundColor[1], backgroundColor[2], backgroundColor[3], backgroundColor[4])
+    texture:SetVertexColor(unpack(backgroundColor))
   end
 
   -- Controls.
@@ -64,7 +79,3 @@ function skin:Apply(mainColor, backgroundColor, controlsColor, tabsColor, desatu
   -- Tabs.
   self:SkinTabs(MouseoverActionSettingsOptions, tabsColor, desaturation)
 end
-
--- Register the Skin
-FrameColor.API:RegisterSkin(skin, options)
-FrameColor.API:UpdateDefaults()
