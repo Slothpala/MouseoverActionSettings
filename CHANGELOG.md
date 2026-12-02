@@ -1,4 +1,8 @@
 # **Changelog**
+### Version [1.14.2] - 2026-12-02
+#### Updated
+* Updated the supported interface version to 120107.
+
 ### Version [1.14.1] - 2026-11-30
 #### Changed
 * FrameColor skin: Ported to the reworked FrameColor API (API version 1, FrameColor 4.11.0 or newer). With an older FrameColor version the skin is not registered.
