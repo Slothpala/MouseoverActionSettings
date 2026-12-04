@@ -2,17 +2,37 @@ local _, addonTable = ...
 local addon = addonTable.addon
 local CR = addonTable.callbackRegistry
 
+--[[
+    The containers are not mouse enabled by default, the bars inside of them handle OnEnter (hover text).
+    Hooking OnEnter/OnLeave on the containers implicitly enables mouse motion on them, they then catch
+    the mouse and the bars never show their hover text (#41).
+    This module therefore uses the shared poller (Utils/MousePoller.lua) and leaves the containers untouched.
+]]
+
+local containers = {
+    MainStatusTrackingBarContainer,
+    SecondaryStatusTrackingBarContainer,
+}
+
 local mo_unit = {
     Parents = {StatusTrackingBarManager},
-    visibilityEvent = "TRACKING_BAR_UPDATE",   
-    scriptRegions = {
-        MainStatusTrackingBarContainer,
-        SecondaryStatusTrackingBarContainer,
-    },
+    pollingFrame = StatusTrackingBarManager,
+    visibilityEvent = "TRACKING_BAR_UPDATE",
+    scriptRegions = {},
     statusEvents = {},
 }
 
 mo_unit = addon:NewMouseoverUnit(mo_unit)
+
+function mo_unit:IsHovered()
+    for i = 1, #containers do
+        local container = containers[i]
+        if container:IsVisible() and container:IsMouseOver() then
+            return true
+        end
+    end
+    return false
+end
 
 local module = addon:NewModule("TrackingBarContainer")
 
