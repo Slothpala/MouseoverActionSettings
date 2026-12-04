@@ -90,6 +90,28 @@ local defaults = {
         DamageMeter = {
             COMBAT_UPDATE = true,
         },
+        EssentialCooldownViewer = {
+            minAlpha = 0.3,
+            COMBAT_UPDATE = true,
+            links = {
+                UtilityCooldownViewer = true,
+            },
+        },
+        UtilityCooldownViewer = {
+            minAlpha = 0.3,
+            COMBAT_UPDATE = true,
+            links = {
+                EssentialCooldownViewer = true,
+            },
+        },
+        BuffIconCooldownViewer = {
+            minAlpha = 0.3,
+            COMBAT_UPDATE = true,
+        },
+        BuffBarCooldownViewer = {
+            minAlpha = 0.3,
+            COMBAT_UPDATE = true,
+        },
         --/HUD
         --Hide
         HideBagsBar = {

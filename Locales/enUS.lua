@@ -38,6 +38,11 @@ L["DebuffFrame"] = "Debuff Frame"
 L["TrackingBarContainer"] = "Tracking Bars"
 L["ChatFrame"] = "Chat Frame"
 L["DamageMeter"] = "Damage Meter"
+-- Cooldown Manager: Blizzard's localized Edit Mode system names, they are the same in every locale file
+L["EssentialCooldownViewer"] = _G.HUD_EDIT_MODE_SYSTEM_ESSENTIAL_COOLDOWNS or "Essential Cooldowns"
+L["UtilityCooldownViewer"] = _G.HUD_EDIT_MODE_SYSTEM_UTILITY_COOLDOWNS or "Utility Cooldowns"
+L["BuffIconCooldownViewer"] = _G.HUD_EDIT_MODE_SYSTEM_TRACKED_BUFFS or "Tracked Buffs"
+L["BuffBarCooldownViewer"] = _G.HUD_EDIT_MODE_SYSTEM_TRACKED_BUFF_BARS or "Tracked Bars"
 L["EncounterBar"] = "Encounter Bar"
 
 

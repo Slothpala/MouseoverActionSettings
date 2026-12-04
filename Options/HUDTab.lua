@@ -137,6 +137,38 @@ local options = {
                     get = "GetModuleStatus",
                     set = "SetModuleStatus",
                 },
+                EssentialCooldownViewer = {
+                    order = 11,
+                    name = L["EssentialCooldownViewer"],
+                    desc = "",
+                    type = "toggle",
+                    get = "GetModuleStatus",
+                    set = "SetModuleStatus",
+                },
+                UtilityCooldownViewer = {
+                    order = 11.1,
+                    name = L["UtilityCooldownViewer"],
+                    desc = "",
+                    type = "toggle",
+                    get = "GetModuleStatus",
+                    set = "SetModuleStatus",
+                },
+                BuffIconCooldownViewer = {
+                    order = 11.2,
+                    name = L["BuffIconCooldownViewer"],
+                    desc = "",
+                    type = "toggle",
+                    get = "GetModuleStatus",
+                    set = "SetModuleStatus",
+                },
+                BuffBarCooldownViewer = {
+                    order = 11.3,
+                    name = L["BuffBarCooldownViewer"],
+                    desc = "",
+                    type = "toggle",
+                    get = "GetModuleStatus",
+                    set = "SetModuleStatus",
+                },
             },
         },
         BagsBar = {
@@ -275,6 +307,46 @@ local options = {
             end,
             order = 10,
             name = L["DamageMeter"],
+            type = "group",
+            inline = true,
+            args = mouseover_unit_options,
+        },
+        EssentialCooldownViewer = {
+            hidden = function()
+                return not addon:IsModuleEnabled("EssentialCooldownViewer") or unitExcludedBySearch(L["EssentialCooldownViewer"])
+            end,
+            order = 11,
+            name = L["EssentialCooldownViewer"],
+            type = "group",
+            inline = true,
+            args = mouseover_unit_options,
+        },
+        UtilityCooldownViewer = {
+            hidden = function()
+                return not addon:IsModuleEnabled("UtilityCooldownViewer") or unitExcludedBySearch(L["UtilityCooldownViewer"])
+            end,
+            order = 11.1,
+            name = L["UtilityCooldownViewer"],
+            type = "group",
+            inline = true,
+            args = mouseover_unit_options,
+        },
+        BuffIconCooldownViewer = {
+            hidden = function()
+                return not addon:IsModuleEnabled("BuffIconCooldownViewer") or unitExcludedBySearch(L["BuffIconCooldownViewer"])
+            end,
+            order = 11.2,
+            name = L["BuffIconCooldownViewer"],
+            type = "group",
+            inline = true,
+            args = mouseover_unit_options,
+        },
+        BuffBarCooldownViewer = {
+            hidden = function()
+                return not addon:IsModuleEnabled("BuffBarCooldownViewer") or unitExcludedBySearch(L["BuffBarCooldownViewer"])
+            end,
+            order = 11.3,
+            name = L["BuffBarCooldownViewer"],
             type = "group",
             inline = true,
             args = mouseover_unit_options,
