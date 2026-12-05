@@ -3,6 +3,8 @@
 #### Added
 * New HUD Modules for Blizzard's Cooldown Manager: Essential Cooldowns, Utility Cooldowns, Tracked Buffs and Tracked Bars. Each window is its own module.
 * Essential Cooldowns and Utility Cooldowns are linked to each other by default.
+#### Changed
+* New addon icon.
 #### Fixed
 * Tracking Bars: The XP/reputation hover text is shown again while the module is enabled.
 
