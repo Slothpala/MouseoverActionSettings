@@ -1,4 +1,9 @@
 # **Changelog**
+### Version [1.16.0] - 2026-12-10
+#### Added
+* WoW Forever: New Action Bar Module for the gamepad action bars. It is shown in combat and while a gamepad modifier is held by default.
+* WoW Forever: New Status: Gamepad Modifier. Shows the frame while you hold a gamepad modifier that switches the gamepad action bar.
+
 ### Version [1.15.0] - 2026-12-05
 #### Added
 * New HUD Modules for Blizzard's Cooldown Manager: Essential Cooldowns, Utility Cooldowns, Tracked Buffs and Tracked Bars. Each window is its own module.

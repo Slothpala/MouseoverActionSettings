@@ -107,6 +107,18 @@ local options = {
                     get = "GetModuleStatus",
                     set = "SetModuleStatus",
                 },
+                -- WoW Forever only, the module doesn't exist on Retail
+                GamepadActionBar = {
+                    hidden = function()
+                        return not addon:GetModule("GamepadActionBar", true)
+                    end,
+                    order = 11,
+                    name = L["GamepadActionBar"],
+                    desc = L["GamepadActionBar_desc"],
+                    type = "toggle",
+                    get = "GetModuleStatus",
+                    set = "SetModuleStatus",
+                },
             },
         },
         MainActionBar = {
@@ -205,6 +217,16 @@ local options = {
             end,
             order = 10,
             name = L["PetActionBar"],
+            type = "group",
+            inline = true,
+            args = mouseover_unit_options,
+        },
+        GamepadActionBar = {
+            hidden = function()
+                return not addon:GetModule("GamepadActionBar", true) or not addon:IsModuleEnabled("GamepadActionBar") or unitExcludedBySearch(L["GamepadActionBar"])
+            end,
+            order = 11,
+            name = L["GamepadActionBar"],
             type = "group",
             inline = true,
             args = mouseover_unit_options,

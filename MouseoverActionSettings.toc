@@ -60,6 +60,7 @@ Statuses/CastingHurtful.lua
 Statuses/ReadyCheck.lua
 Statuses/PlayerNotMaxLevel.lua
 Statuses/WeaponDrawn.lua
+Statuses/GamepadModifier.lua
 
 #Prototypes
 Prototypes/MouseoverUnit.lua

@@ -51,6 +51,12 @@ local defaults = {
         StanceBar = {
             GRID_UPDATE = true,
         },
+        -- WoW Forever only, mouseover rarely applies with a gamepad
+        GamepadActionBar = {
+            GRID_UPDATE = true,
+            COMBAT_UPDATE = true,
+            GAMEPAD_MODIFIER_UPDATE = true,
+        },
         --/ActionBars
         --HUD
         PlayerFrame = {
@@ -135,6 +141,8 @@ local defaults = {
             PLAYER_CASTING_EMPOWERED_UPDATE = 0,
             PLAYER_CASTING_HURTFUL_UPDATE = 0,
             WEAPON_DRAWN_UPDATE = 0,
+            -- short delay so the frames don't flicker between two modifier presses
+            GAMEPAD_MODIFIER_UPDATE = 1,
         },
         HotKeyFontSettings = {
             font = "Arial Narrow",

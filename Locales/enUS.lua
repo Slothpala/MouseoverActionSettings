@@ -23,6 +23,8 @@ L["MultiBar6"] = "Action Bar 7"
 L["MultiBar7"] = "Action Bar 8"
 L["StanceBar"] = "Stance Bar"
 L["PetActionBar"] = "Pet Bar"
+L["GamepadActionBar"] = "Gamepad Action Bar"
+L["GamepadActionBar_desc"] = "The action bars of the gamepad UI. The gamepad cursor doesn't trigger mouseover, use triggers like Combat or Gamepad Modifier to show them."
 --HUD:
 L["BagsBar"] = "Bags Bar"
 L["MicroMenu"] = "Micro Menu"
@@ -123,6 +125,7 @@ L["player_casting_update_delay_timer_name"] = "..casting by:"
 L["player_casting_hurtful_update_delay_timer_name"] = "..casting hurtful spells by:"
 L["player_casting_empowered_update_delay_timer_name"] = "..casting empowered spells by:"
 L["weapon_drawn_update_delay_timer_name"] = "...sheathing your weapon by:"
+L["gamepad_modifier_update_delay_timer_name"] = "...releasing a gamepad modifier by:"
 L["event_delay_timer_desc"] = "The time after which the frame starts to fade out after the condition is no longer true."
 
 
@@ -177,6 +180,8 @@ L["player_not_max_level_update_name"] = "Not Max Level"
 L["player_not_max_level_update_desc"] = ""
 L["weapon_drawn_update_name"] = "Weapon drawn"
 L["weapon_drawn_update_desc"] = "Show while your weapon is unsheathed."
+L["gamepad_modifier_update_name"] = "Gamepad Modifier"
+L["gamepad_modifier_update_desc"] = "Show while you hold a gamepad modifier that switches the gamepad action bar (left/right action bar modifier or a targeting modifier)."
 
 --Tweaks:
 L["custom_animation_toggle_name"] = "Customize Animation"

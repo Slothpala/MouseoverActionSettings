@@ -149,6 +149,18 @@ options = {
             get = "GetTrigger",
             set = "SetTrigger",
         },
+        -- WoW Forever only, Statuses/GamepadModifier.lua doesn't register the event on Retail
+        GAMEPAD_MODIFIER_UPDATE = {
+            hidden = function()
+                return addonTable.events["GAMEPAD_MODIFIER_UPDATE"] == nil
+            end,
+            order = 1.105,
+            name = L["gamepad_modifier_update_name"],
+            desc = L["gamepad_modifier_update_desc"],
+            type = "toggle",
+            get = "GetTrigger",
+            set = "SetTrigger",
+        },
         --[[Zone]]--
         zone_header = {
             order = 2,

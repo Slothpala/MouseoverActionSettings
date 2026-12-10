@@ -10,6 +10,7 @@
     <Script file="Modules/ActionBars/MultiBar7.lua"/>
     <Script file="Modules/ActionBars/StanceBar.lua"/>
     <Script file="Modules/ActionBars/PetActionBar.lua"/>
+    <Script file="Modules/ActionBars/GamepadActionBar.lua"/>
 <!--HUD-->
     <Script file="Modules/HUD/PlayerFrame.lua"/>
     <Script file="Modules/HUD/TargetFrame.lua"/>

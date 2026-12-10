@@ -124,6 +124,22 @@ local options = {
             step = 1,
             width = sliderWidth,
         },
+        -- WoW Forever only, Statuses/GamepadModifier.lua doesn't register the event on Retail
+        GAMEPAD_MODIFIER_UPDATE = {
+            hidden = function()
+                return addonTable.events["GAMEPAD_MODIFIER_UPDATE"] == nil
+            end,
+            order = 11,
+            name = L["gamepad_modifier_update_delay_timer_name"],
+            desc = L["event_delay_timer_desc"],
+            type = "range",
+            get = "GetEventDelayTimerStaus",
+            set = "SetEventDelayTimerStaus",
+            min = 0,
+            softMax = 10,
+            step = 1,
+            width = sliderWidth,
+        },
     },
 }
 
