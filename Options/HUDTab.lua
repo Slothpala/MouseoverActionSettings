@@ -169,6 +169,14 @@ local options = {
                     get = "GetModuleStatus",
                     set = "SetModuleStatus",
                 },
+                PersonalResourceDisplay = {
+                    order = 12,
+                    name = L["PersonalResourceDisplay"],
+                    desc = "",
+                    type = "toggle",
+                    get = "GetModuleStatus",
+                    set = "SetModuleStatus",
+                },
             },
         },
         BagsBar = {
@@ -347,6 +355,16 @@ local options = {
             end,
             order = 11.3,
             name = L["BuffBarCooldownViewer"],
+            type = "group",
+            inline = true,
+            args = mouseover_unit_options,
+        },
+        PersonalResourceDisplay = {
+            hidden = function()
+                return not addon:IsModuleEnabled("PersonalResourceDisplay") or unitExcludedBySearch(L["PersonalResourceDisplay"])
+            end,
+            order = 12,
+            name = L["PersonalResourceDisplay"],
             type = "group",
             inline = true,
             args = mouseover_unit_options,

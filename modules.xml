@@ -27,6 +27,7 @@
     <Script file="Modules/HUD/ChatFrame.lua"/>
     <Script file="Modules/HUD/DamageMeter.lua"/>
     <Script file="Modules/HUD/CooldownManager.lua"/>
+    <Script file="Modules/HUD/PersonalResourceDisplay.lua"/>
 <!--ConfigModules-->
     <Script file="Modules/GlobalSettings.lua"/>
     <Script file="Modules/ActionBarConfig.lua"/>

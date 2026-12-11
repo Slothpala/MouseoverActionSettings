@@ -1,4 +1,8 @@
 # **Changelog**
+### Version [1.17.0] - 2026-12-11
+#### Added
+* New HUD Module for Blizzard's Personal Resource Display, including the class resource bar. It is shown in combat by default.
+
 ### Version [1.16.0] - 2026-12-10
 #### Added
 * WoW Forever: New Action Bar Module for the gamepad action bars. It is shown in combat and while a gamepad modifier is held by default.

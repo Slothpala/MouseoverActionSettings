@@ -45,6 +45,8 @@ L["EssentialCooldownViewer"] = _G.HUD_EDIT_MODE_SYSTEM_ESSENTIAL_COOLDOWNS or "E
 L["UtilityCooldownViewer"] = _G.HUD_EDIT_MODE_SYSTEM_UTILITY_COOLDOWNS or "Utility Cooldowns"
 L["BuffIconCooldownViewer"] = _G.HUD_EDIT_MODE_SYSTEM_TRACKED_BUFFS or "Tracked Buffs"
 L["BuffBarCooldownViewer"] = _G.HUD_EDIT_MODE_SYSTEM_TRACKED_BUFF_BARS or "Tracked Bars"
+-- Blizzard's localized Edit Mode system name, it is the same in every locale file
+L["PersonalResourceDisplay"] = _G.HUD_EDIT_MODE_PERSONAL_RESOURCE_DISPLAY_LABEL or "Personal Resource Display"
 L["EncounterBar"] = "Encounter Bar"
 
 

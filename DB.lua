@@ -118,6 +118,10 @@ local defaults = {
             minAlpha = 0.3,
             COMBAT_UPDATE = true,
         },
+        PersonalResourceDisplay = {
+            minAlpha = 0.3,
+            COMBAT_UPDATE = true,
+        },
         --/HUD
         --Hide
         HideBagsBar = {
