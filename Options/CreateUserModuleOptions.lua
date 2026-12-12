@@ -100,6 +100,26 @@ local create_module_options = {
                 SlashCmdList["FRAMESTACK"]()
             end,
         },
+        frame_picker_button = {
+            order = 4.2,
+            name = L["frame_picker_button_txt"],
+            desc = L["frame_picker_desc"],
+            type = "execute",
+            width = 0.7,
+            func = function()
+                addon:StartFramePicker()
+            end,
+        },
+        guide_button = {
+            order = 4.3,
+            name = L["guide_button_txt"],
+            desc = L["guide_button_desc"],
+            type = "execute",
+            width = 0.7,
+            func = function()
+                addon:ToggleTinkerZoneGuide()
+            end,
+        },
         newline1 = {
             order = 5,
             name = "",
@@ -121,5 +141,15 @@ local create_module_options = {
 
 function addon:GetCreateModuleOptions()
     return create_module_options
+end
+
+--used by the frame picker to read and fill the Parent Frames and Script Regions inputs
+function addon:GetCreateModuleFrameLists()
+    return stringToTable(tmp.parent_input_txt), stringToTable(tmp.scriptRegions_input_txt)
+end
+
+function addon:SetCreateModuleFrameLists(parentNames, scriptRegionNames)
+    tmp.parent_input_txt = table.concat(parentNames, ", ")
+    tmp.scriptRegions_input_txt = table.concat(scriptRegionNames, ", ")
 end
 --[[]]

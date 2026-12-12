@@ -40,6 +40,8 @@ Options/RemoveUserModuleOptions.lua
 Options/ExportImportUserModuleOptions.lua
 Options/OptionsFrame.lua
 Options/PopUpFrame.lua
+Options/FramePicker.lua
+Options/TinkerZoneGuide.lua
 
 #Statuses
 Statuses/Combat.lua

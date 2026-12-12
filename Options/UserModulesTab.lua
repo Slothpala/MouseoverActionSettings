@@ -50,6 +50,15 @@ local options = {
                         ACD:Open("MouseOverActionSettings_Options_RemoveModule", frame.container)
                     end,
                 },
+                guide = {
+                    order = 4,
+                    name = L["guide_button_txt"],
+                    desc = L["guide_button_desc"],
+                    type = "execute",
+                    func = function()
+                        addon:ToggleTinkerZoneGuide()
+                    end,
+                },
             },
         },
         modules = {

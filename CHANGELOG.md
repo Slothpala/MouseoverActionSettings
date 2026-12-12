@@ -1,4 +1,11 @@
 # **Changelog**
+### Version [1.18.0] - 2026-12-12
+#### Added
+* Tinker Zone: New "Pick Frame" button in Create Module. Click a UI element to list it together with its parent and child frames, then tick the frames you want as Parent Frames or Script Regions.
+* Tinker Zone: New "Guide" button in the Tinker Zone tab and in Create Module. It opens a movable window next to the options that explains how custom modules work: why you should use as few Parent Frames as possible, what Script Regions are for, which side effects the OnEnter hook can have and how to enter frame names.
+#### Changed
+* Tinker Zone: The Create Module help text now lists the separators for multiple frames (commas, semicolons, spaces and line breaks).
+
 ### Version [1.17.0] - 2026-12-11
 #### Added
 * New HUD Module for Blizzard's Personal Resource Display, including the class resource bar. It is shown in combat by default.

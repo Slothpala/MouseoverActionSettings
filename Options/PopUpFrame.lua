@@ -15,7 +15,7 @@ local function createAceContainer(AceContainer, parent)
     scrollContainer.frame:Show()
     local container = AceGUI:Create("SimpleGroup")
     scrollContainer:AddChild(container)
-    return container
+    return container, scrollContainer
 end
 
 local function createCloseButton(parentFrame)
@@ -57,8 +57,9 @@ function addon:GetPopUpFrame()
     frame.Bg = frame:CreateTexture()
     frame.Bg:SetPoint("TOPLEFT", frame, "TOPLEFT", 6, -4)
     frame.Bg:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -1, 3)
-    local container = createAceContainer("SimpleGroup", frame)
+    local container, scrollContainer = createAceContainer("SimpleGroup", frame)
     frame.container = container
+    frame.scrollContainer = scrollContainer --the frame picker hides it while its list is shown
     frame:SetPoint("TOPLEFT", options_frame, "TOPLEFT", 15, -55)
     frame:SetPoint("BOTTOMRIGHT", options_frame, "BOTTOMRIGHT", -15, 25)
     frame:HookScript("OnHide",function()
